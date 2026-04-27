@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom CSS Variables ── */
+:root {
+  --color-glow: #38bdf8;
+  --color-glow-soft: rgba(56, 189, 248, 0.3);
+  --color-dark: #020b18;
+  --color-glass: rgba(255, 255, 255, 0.06);
+  --color-glass-border: rgba(255, 255, 255, 0.12);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --app-bg: #020b18;
+  --app-text: #e0f2fe;
+  --app-muted: rgba(224, 242, 254, 0.7);
+  --loading-bg: #020b18;
+  --scroll-track: #020b18;
+  --section-fade: #020b18;
+}
+
+:root[data-theme='light'] {
+  --app-bg: #f6f9ff;
+  --app-text: #0f172a;
+  --app-muted: rgba(15, 23, 42, 0.72);
+  --color-glass: rgba(15, 23, 42, 0.06);
+  --color-glass-border: rgba(15, 23, 42, 0.14);
+  --loading-bg: #f6f9ff;
+  --scroll-track: #dbe7ff;
+  --section-fade: #f6f9ff;
+}
+
+/* ── Base Styles ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+  border-radius: 3px;
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  background: var(--color-glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 16px;
+}
+
+.glass-card-hover {
+  transition: all 0.4s ease;
+}
+
+.glass-card-hover:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ── Glow Text ── */
+.glow-text {
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.6), 0 0 40px rgba(56, 189, 248, 0.3);
+}
+
+/* ── Gradient Text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 50%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Button ── */
+.glow-btn {
+  position: relative;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  color: white;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.glow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.glow-btn:hover::before {
+  left: 100%;
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.7), 0 0 80px rgba(56, 189, 248, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ── Section Title ── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ── Particles ── */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.7);
+  pointer-events: none;
+}
+
+/* ── Loading Screen ── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--loading-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.bg-app {
+  background-color: var(--app-bg);
+}
+
+.text-app {
+  color: var(--app-text);
+}
+
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+:root[data-theme='light'] .text-white,
+:root[data-theme='light'] .text-white\/80,
+:root[data-theme='light'] .text-white\/60 {
+  color: var(--app-text) !important;
+}
+
+:root[data-theme='light'] .text-sky-100\/70,
+:root[data-theme='light'] .text-sky-100\/60,
+:root[data-theme='light'] .text-sky-100\/55,
+:root[data-theme='light'] .text-sky-100\/50,
+:root[data-theme='light'] .text-sky-100\/40,
+:root[data-theme='light'] .text-sky-100\/30 {
+  color: var(--app-muted) !important;
+}
+
+:root[data-theme='light'] .bg-white\/10,
+:root[data-theme='light'] .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme='light'] .border-white\/10,
+:root[data-theme='light'] .border-white\/30 {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+:root[data-theme='light'] .from-\[\#020b18\] {
+  --tw-gradient-from: var(--section-fade) var(--tw-gradient-from-position) !important;
+}
+
+/* ── Section styles ── */
+section {
+  position: relative;
+}
+
+/* ── Skill bar animation ── */
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+
+.skill-bar-fill {
+  animation: fillBar 1.2s ease-out forwards;
+}
+
+/* ── Responsive utilities ── */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}
